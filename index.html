@@ -5,74 +5,177 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magical Spell Generator</title>
   <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Georgia', serif;
       text-align: center;
-      background-color: #1a0b2e;
-      color: white;
-      padding: 30px;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #5b2333;
+      /* Sakura gradient background */
+      background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 40%, #ffc9d9 100%);
+      overflow-x: hidden;
+      position: relative;
     }
-    h1 { color: #ffccff; }
+
+    /* Falling sakura petals */
+    .petal {
+      position: fixed;
+      top: -20px;
+      font-size: 22px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #b03060;
+      text-shadow: 2px 2px 0 #ffd1dc;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #a86a7e;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+
+    /* Spell Area - Sakura card */
     #spellArea {
       background-color: white;
-      color: #1a0b2e;
-      min-height: 120px;
-      padding: 20px;
+      background-image: url('https://www.transparenttextures.com/patterns/sakura.png');
+      color: #5b2333;
+      min-height: 150px;
+      padding: 25px;
       margin: 20px auto;
-      max-width: 500px;
-      border-radius: 15px;
+      border-radius: 25px;
+      border: 3px solid #ffb7c5;
+      box-shadow: 0 10px 25px rgba(176, 48, 96, 0.2);
       font-size: 24px;
       font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.5s ease;
     }
+
     button {
-      padding: 12px 25px;
+      padding: 13px 28px;
       font-size: 16px;
+      font-weight: bold;
       border: none;
-      border-radius: 10px;
+      border-radius: 30px;
       cursor: pointer;
-      margin: 5px;
+      margin: 8px 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      transition: transform 0.2s;
     }
-    #generateButton { background-color: #a855f7; color: white; }
-    #resetButton { background-color: #ef4444; color: white; }
+    button:hover { transform: scale(1.05); }
+    button:active { transform: scale(0.95); }
+
+    #generateButton {
+      background: linear-gradient(135deg, #ff8fab, #ff5d8f);
+      color: white;
+    }
+    #resetButton {
+      background: white;
+      color: #b03060;
+      border: 2px solid #ffb7c5;
+    }
     #generateButton:disabled { opacity: 0.5; cursor: not-allowed; }
-    ul { list-style: none; padding: 0; font-size: 18px; }
-    ul li { margin: 5px; }
+
+    h2 { margin-top: 30px; color: #b03060; font-size: 20px; }
+
+    #ingredientsList {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #ingredientsList li {
+      background: white;
+      border: 2px solid #ffb7c5;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 15px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #a86a7e;
+    }
   </style>
 </head>
 <body>
 
-  <!-- 1. Set Up the Spellbook -->
-  <h1>Welcome to the Magical Spell Generator!</h1>
+  <!-- Sakura petals will be added by JS -->
+  <div class="container">
 
-  <!-- Where generated spells will appear -->
-  <div id="spellArea">✨ Your spell will appear here ✨</div>
+    <!-- 1. Set Up the Spellbook -->
+    <h1>🌸 Welcome to the Magical Spell Generator! 🌸</h1>
+    <p class="subtitle">Blossom magic under the sakura tree</p>
 
-  <!-- 2. Add the Spell Ingredients -->
-  <button id="generateButton">Generate Spell</button>
-  <button id="resetButton">Reset</button>
+    <!-- Where generated spells will appear -->
+    <div id="spellArea">🌸 Your spell will appear here 🌸</div>
 
-  <h2>Spell Ingredients:</h2>
-  <ul id="ingredientsList">
-    <li>Dragon Scale</li>
-    <li>Phoenix Feather</li>
-    <li>Unicorn Horn</li>
-  </ul>
+    <!-- 2. Add the Spell Ingredients -->
+    <button id="generateButton">🌸 Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <h2>🌸 Spell Ingredients:</h2>
+    <ul id="ingredientsList">
+      <li>🌸 Dragon Scale</li>
+      <li>🌸 Phoenix Feather</li>
+      <li>🌸 Unicorn Horn</li>
+    </ul>
+
+    <p class="footer">Made with sakura magic • M1 DOM Exercise 01</p>
+  </div>
 
   <script>
-    // Get elements using DOM
     const spellArea = document.getElementById("spellArea");
     const generateButton = document.getElementById("generateButton");
     const resetButton = document.getElementById("resetButton");
     const ingredientsList = document.getElementById("ingredientsList");
 
-    // Store default state for Reset
-    const defaultSpellAreaText = "✨ Your spell will appear here ✨";
+    const defaultSpellAreaText = "🌸 Your spell will appear here 🌸";
     const defaultSpellAreaColor = "white";
 
-    // Get ingredients from the <ul> - so it reads from the page, not a hardcoded array
+    // --- Sakura Petals Falling ---
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.textContent = "🌸";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.fontSize = (14 + Math.random() * 16) + "px";
+      petal.style.animationDuration = (5 + Math.random() * 6) + "s";
+      petal.style.animationDelay = Math.random() * 3 + "s";
+      document.body.appendChild(petal);
+      // Remove petal after it falls so page doesn't get slow
+      setTimeout(() => petal.remove(), 12000);
+    }
+    // Create a new petal every 800ms
+    setInterval(createPetal, 800);
+    for (let i = 0; i < 10; i++) createPetal();
+
+    // --- Get ingredients from the list ---
     function getIngredients() {
       const items = ingredientsList.getElementsByTagName("li");
       const ingredients = [];
@@ -82,52 +185,48 @@
       return ingredients;
     }
 
-    // Generate a random color
+    // --- Sakura random colours ONLY (still random, but on-theme) ---
     function getRandomColor() {
-      const colors = ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#bdb2ff", "#ffc6ff", "#fffffc"];
-      const randomIndex = Math.floor(Math.random() * colors.length);
-      return colors[randomIndex];
+      const sakuraColors = [
+        "#ffd1dc", // light pink
+        "#ffb7c5", // sakura pink
+        "#ff8fab", // hot sakura
+        "#ffc9d9", // pale blossom
+        "#ffe4ec", // blush
+        "#f9c5d5", // cherry milk
+        "#fff0f5", // lavender blush
+        "#f7a8b8"  // deep blossom
+      ];
+      const randomIndex = Math.floor(Math.random() * sakuraColors.length);
+      return sakuraColors[randomIndex];
     }
 
-    // 3. Make the Button Work + 4. Colorful Magic + 5. Countdown to Magic
+    // --- 3 + 4 + 5. Generate + Random Colour + Countdown ---
     generateButton.addEventListener("click", function () {
-      // Disable button during countdown so user can't spam it
       generateButton.disabled = true;
 
-      // Pick a random ingredient NOW, but show it AFTER countdown
       const ingredients = getIngredients();
       const randomIndex = Math.floor(Math.random() * ingredients.length);
       const randomIngredient = ingredients[randomIndex];
 
-      // Countdown from 3 to 1
       let countdown = 3;
-      spellArea.textContent = "Casting spell in " + countdown + "...";
+      spellArea.textContent = "🌸 Casting spell in " + countdown + "...";
 
       const countdownInterval = setInterval(function () {
         countdown--;
-
         if (countdown > 0) {
-          // Update text in spellArea each second
-          spellArea.textContent = "Casting spell in " + countdown + "...";
+          spellArea.textContent = "🌸 Casting spell in " + countdown + "...";
         } else {
-          // Countdown finished - stop interval
           clearInterval(countdownInterval);
-
-          // Display the spell in spellArea
-          spellArea.textContent = "✨ Abracadabra! Your spell uses: " + randomIngredient + " ✨";
-
-          // Change background color to a random color using .style
+          spellArea.textContent = "✨ Sakura Magic! Your spell uses: " + randomIngredient + " ✨";
           spellArea.style.backgroundColor = getRandomColor();
-
-          // Re-enable button
           generateButton.disabled = false;
         }
-      }, 1000); // 1000ms = 1 second
+      }, 1000);
     });
 
-    // 6. Add a Reset Button
+    // --- 6. Reset Button ---
     resetButton.addEventListener("click", function () {
-      // Clear spellArea and reset to default state
       spellArea.textContent = defaultSpellAreaText;
       spellArea.style.backgroundColor = defaultSpellAreaColor;
       generateButton.disabled = false;
