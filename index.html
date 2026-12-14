@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magical Spell Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #1a0b2e;
+      color: white;
+      padding: 30px;
+    }
+    h1 { color: #ffccff; }
+    #spellArea {
+      background-color: white;
+      color: #1a0b2e;
+      min-height: 120px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 500px;
+      border-radius: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    #generateButton { background-color: #a855f7; color: white; }
+    #resetButton { background-color: #ef4444; color: white; }
+    #generateButton:disabled { opacity: 0.5; cursor: not-allowed; }
+    ul { list-style: none; padding: 0; font-size: 18px; }
+    ul li { margin: 5px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Set Up the Spellbook -->
+  <h1>Welcome to the Magical Spell Generator!</h1>
+
+  <!-- Where generated spells will appear -->
+  <div id="spellArea">✨ Your spell will appear here ✨</div>
+
+  <!-- 2. Add the Spell Ingredients -->
+  <button id="generateButton">Generate Spell</button>
+  <button id="resetButton">Reset</button>
+
+  <h2>Spell Ingredients:</h2>
+  <ul id="ingredientsList">
+    <li>Dragon Scale</li>
+    <li>Phoenix Feather</li>
+    <li>Unicorn Horn</li>
+  </ul>
+
+  <script>
+    // Get elements using DOM
+    const spellArea = document.getElementById("spellArea");
+    const generateButton = document.getElementById("generateButton");
+    const resetButton = document.getElementById("resetButton");
+    const ingredientsList = document.getElementById("ingredientsList");
+
+    // Store default state for Reset
+    const defaultSpellAreaText = "✨ Your spell will appear here ✨";
+    const defaultSpellAreaColor = "white";
+
+    // Get ingredients from the <ul> - so it reads from the page, not a hardcoded array
+    function getIngredients() {
+      const items = ingredientsList.getElementsByTagName("li");
+      const ingredients = [];
+      for (let i = 0; i < items.length; i++) {
+        ingredients.push(items[i].textContent);
+      }
+      return ingredients;
+    }
+
+    // Generate a random color
+    function getRandomColor() {
+      const colors = ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#bdb2ff", "#ffc6ff", "#fffffc"];
+      const randomIndex = Math.floor(Math.random() * colors.length);
+      return colors[randomIndex];
+    }
+
+    // 3. Make the Button Work + 4. Colorful Magic + 5. Countdown to Magic
+    generateButton.addEventListener("click", function () {
+      // Disable button during countdown so user can't spam it
+      generateButton.disabled = true;
+
+      // Pick a random ingredient NOW, but show it AFTER countdown
+      const ingredients = getIngredients();
+      const randomIndex = Math.floor(Math.random() * ingredients.length);
+      const randomIngredient = ingredients[randomIndex];
+
+      // Countdown from 3 to 1
+      let countdown = 3;
+      spellArea.textContent = "Casting spell in " + countdown + "...";
+
+      const countdownInterval = setInterval(function () {
+        countdown--;
+
+        if (countdown > 0) {
+          // Update text in spellArea each second
+          spellArea.textContent = "Casting spell in " + countdown + "...";
+        } else {
+          // Countdown finished - stop interval
+          clearInterval(countdownInterval);
+
+          // Display the spell in spellArea
+          spellArea.textContent = "✨ Abracadabra! Your spell uses: " + randomIngredient + " ✨";
+
+          // Change background color to a random color using .style
+          spellArea.style.backgroundColor = getRandomColor();
+
+          // Re-enable button
+          generateButton.disabled = false;
+        }
+      }, 1000); // 1000ms = 1 second
+    });
+
+    // 6. Add a Reset Button
+    resetButton.addEventListener("click", function () {
+      // Clear spellArea and reset to default state
+      spellArea.textContent = defaultSpellAreaText;
+      spellArea.style.backgroundColor = defaultSpellAreaColor;
+      generateButton.disabled = false;
+    });
+  </script>
+
+</body>
+</html>
