@@ -1,1 +1,1 @@
-# JS-DOM-ex3
+# JS-DOM-ex1
